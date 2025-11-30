@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-11-30T02:07:21.318463",
+  "total_records": 151112,
+  "validation_passed": false,
+  "total_errors": 1,
+  "schema_errors": 1,
+  "temporal_errors": 0,
+  "value_range_errors": 0,
+  "errors": [
+    "purchase_value: Expected float, got int64"
+  ]
+}

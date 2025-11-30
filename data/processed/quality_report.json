@@ -1,0 +1,142 @@
+{
+  "timestamp": "2025-11-30T02:07:58.954884",
+  "dataset_info": {
+    "total_records": 151112,
+    "total_columns": 11,
+    "memory_usage_mb": 39.6
+  },
+  "missing_values": [
+    {
+      "column_name": "user_id",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "signup_time",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "purchase_time",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "purchase_value",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "device_id",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "source",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "browser",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "sex",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "age",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "ip_address",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    },
+    {
+      "column_name": "class",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "flag": "OK"
+    }
+  ],
+  "duplicates": {
+    "duplicate_rows": 0,
+    "duplicate_pct": 0.0,
+    "conflicting_users": 0,
+    "examples": []
+  },
+  "target_distribution": {
+    "total_records": 151112,
+    "fraud_count": 14151,
+    "legitimate_count": 136961,
+    "fraud_ratio": 0.0936,
+    "fraud_percentage": 9.36,
+    "in_expected_range": true,
+    "expected_range": "5%-15%"
+  },
+  "outliers": {
+    "purchase_value": {
+      "outlier_count": 1067,
+      "outlier_pct": 0.71,
+      "lower_bound": -18.5,
+      "upper_bound": 89.5,
+      "Q1": 22.0,
+      "Q3": 49.0
+    },
+    "age": {
+      "outlier_count": 776,
+      "outlier_pct": 0.51,
+      "lower_bound": 9.0,
+      "upper_bound": 57.0,
+      "Q1": 27.0,
+      "Q3": 39.0
+    }
+  },
+  "cardinality": [
+    {
+      "column_name": "device_id",
+      "unique_values": 137956,
+      "total_values": 151112,
+      "cardinality_ratio": 0.9129
+    },
+    {
+      "column_name": "source",
+      "unique_values": 3,
+      "total_values": 151112,
+      "cardinality_ratio": 0.0
+    },
+    {
+      "column_name": "browser",
+      "unique_values": 5,
+      "total_values": 151112,
+      "cardinality_ratio": 0.0
+    },
+    {
+      "column_name": "sex",
+      "unique_values": 2,
+      "total_values": 151112,
+      "cardinality_ratio": 0.0
+    }
+  ],
+  "quality_checks": {
+    "no_high_missing": true,
+    "low_duplicates": true,
+    "no_conflicts": true,
+    "target_in_range": true
+  },
+  "overall_status": "PASS"
+}

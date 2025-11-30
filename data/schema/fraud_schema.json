@@ -1,0 +1,223 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Fraud Detection Dataset Schema",
+    "description": "Schema definition for e-commerce fraud detection dataset with validation rules",
+    "type": "object",
+    "version": "1.0",
+    "created_date": "2025-11-29",
+    "required_columns": [
+        "user_id",
+        "signup_time",
+        "purchase_time",
+        "purchase_value",
+        "device_id",
+        "source",
+        "browser",
+        "sex",
+        "age",
+        "ip_address",
+        "class"
+    ],
+    "columns": {
+        "user_id": {
+            "description": "Unique identifier for each user",
+            "data_type": "integer",
+            "nullable": false,
+            "unique": true,
+            "constraints": {
+                "min_value": 1,
+                "max_value": 999999
+            },
+            "validation_rules": [
+                "Must be positive integer",
+                "Must be unique across dataset"
+            ]
+        },
+        "signup_time": {
+            "description": "Timestamp when user created account (ISO 8601 format)",
+            "data_type": "datetime",
+            "format": "ISO8601",
+            "nullable": false,
+            "constraints": {
+                "min_date": "2010-01-01T00:00:00",
+                "max_date": "2025-12-31T23:59:59"
+            },
+            "validation_rules": [
+                "Must be valid datetime",
+                "Must be before current date",
+                "Must be before or equal to purchase_time"
+            ]
+        },
+        "purchase_time": {
+            "description": "Timestamp when purchase was made (ISO 8601 format)",
+            "data_type": "datetime",
+            "format": "ISO8601",
+            "nullable": false,
+            "constraints": {
+                "min_date": "2010-01-01T00:00:00",
+                "max_date": "2025-12-31T23:59:59"
+            },
+            "validation_rules": [
+                "Must be valid datetime",
+                "Must be >= signup_time",
+                "Must be before current date"
+            ]
+        },
+        "purchase_value": {
+            "description": "Transaction amount in USD",
+            "data_type": "float",
+            "nullable": false,
+            "constraints": {
+                "min_value": 0.01,
+                "max_value": 100000.00
+            },
+            "validation_rules": [
+                "Must be positive number",
+                "Must be greater than 0",
+                "Must be less than $100,000",
+                "Should have at most 2 decimal places"
+            ]
+        },
+        "device_id": {
+            "description": "Unique identifier for the device used",
+            "data_type": "string",
+            "nullable": false,
+            "constraints": {
+                "min_length": 1,
+                "max_length": 50
+            },
+            "validation_rules": [
+                "Must not be empty string",
+                "Can be alphanumeric"
+            ]
+        },
+        "source": {
+            "description": "Marketing source/channel where user originated",
+            "data_type": "categorical",
+            "nullable": false,
+            "allowed_values": [
+                "SEO",
+                "Ads",
+                "Direct"
+            ],
+            "validation_rules": [
+                "Must be one of the allowed categorical values",
+                "Case sensitive"
+            ]
+        },
+        "browser": {
+            "description": "Web browser used for the transaction",
+            "data_type": "categorical",
+            "nullable": false,
+            "allowed_values": [
+                "Chrome",
+                "FireFox",
+                "IE",
+                "Safari",
+                "Opera"
+            ],
+            "validation_rules": [
+                "Must be one of the allowed browser types",
+                "Case sensitive"
+            ]
+        },
+        "sex": {
+            "description": "Gender of the user",
+            "data_type": "categorical",
+            "nullable": false,
+            "allowed_values": [
+                "M",
+                "F"
+            ],
+            "validation_rules": [
+                "Must be 'M' or 'F'",
+                "Single character"
+            ]
+        },
+        "age": {
+            "description": "Age of the user in years",
+            "data_type": "integer",
+            "nullable": false,
+            "constraints": {
+                "min_value": 13,
+                "max_value": 120
+            },
+            "validation_rules": [
+                "Must be integer",
+                "Must be between 13 and 120",
+                "Reasonable age for online shopping"
+            ]
+        },
+        "ip_address": {
+            "description": "IP address used for the transaction",
+            "data_type": "string",
+            "format": "ipv4",
+            "nullable": false,
+            "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$",
+            "validation_rules": [
+                "Must be valid IPv4 address format",
+                "Each octet must be 0-255",
+                "Format: xxx.xxx.xxx.xxx"
+            ]
+        },
+        "class": {
+            "description": "Target variable indicating fraud (1) or legitimate (0) transaction",
+            "data_type": "integer",
+            "nullable": false,
+            "allowed_values": [
+                0,
+                1
+            ],
+            "constraints": {
+                "min_value": 0,
+                "max_value": 1
+            },
+            "validation_rules": [
+                "Must be binary (0 or 1)",
+                "0 = legitimate transaction",
+                "1 = fraudulent transaction"
+            ]
+        }
+    },
+    "cross_field_validations": [
+        {
+            "rule": "temporal_integrity",
+            "description": "signup_time must be <= purchase_time for all records",
+            "validation": "signup_time <= purchase_time"
+        },
+        {
+            "rule": "positive_amounts",
+            "description": "All purchase values must be positive",
+            "validation": "purchase_value > 0"
+        },
+        {
+            "rule": "reasonable_account_age",
+            "description": "Time between signup and purchase should be reasonable",
+            "validation": "(purchase_time - signup_time) >= 0"
+        }
+    ],
+    "data_quality_thresholds": {
+        "max_missing_percentage": 5.0,
+        "min_fraud_ratio": 0.01,
+        "max_fraud_ratio": 0.50,
+        "max_duplicate_percentage": 1.0
+    },
+    "expected_statistics": {
+        "total_records": {
+            "min": 50000,
+            "max": 500000,
+            "description": "Expected number of records in dataset"
+        },
+        "fraud_ratio": {
+            "min": 0.05,
+            "max": 0.15,
+            "description": "Expected ratio of fraudulent to total transactions"
+        }
+    },
+    "notes": [
+        "This schema is used for data validation in the fraud detection pipeline",
+        "All datetime fields should be in ISO 8601 format",
+        "Missing values are not allowed in any required column",
+        "Cross-field validations must pass for data quality"
+    ]
+}
