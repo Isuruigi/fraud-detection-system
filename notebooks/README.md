@@ -68,9 +68,13 @@ To add new analysis notebooks:
 | Notebook | Purpose | Status |
 |----------|---------|--------|
 | `01_fraud_detection_demo.ipynb` | End-to-end demo | ✅ Ready |
-| `02_eda.ipynb` | Exploratory data analysis | 📝 Planned |
-| `03_feature_analysis.ipynb` | Feature engineering deep-dive | 📝 Planned |
-| `04_model_comparison.ipynb` | Compare all model types | 📝 Planned |
+
+**Note**: The demo notebook includes basic structure. You can expand it by running cells and adding:
+- Data loading and exploration
+- Feature engineering demonstration
+- Model training and evaluation
+- Business impact analysis
+- Visualizations (ROC curves, confusion matrices, feature importance)
 
 ---
 
